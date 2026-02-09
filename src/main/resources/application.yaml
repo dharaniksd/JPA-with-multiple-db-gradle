@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: JPA-with-multiple-db-gradle
+  datasource:
+    mysql:
+      url: jdbc:mysql://localhost:3307/mydb?useSSL=false&serverTimezone=UTC
+      username: dev
+      password: DevPassword123!
+      driver-class-name: com.mysql.cj.jdbc.Driver
+    oracle:
+      url: jdbc:oracle:thin:@127.0.0.1:1521/XEPDB1
+      username: SPRINGUSER
+      password: SpringPass123!
+      driver-class-name: oracle.jdbc.OracleDriver
+
+
+  jpa:
+    mysql:
+      hibernate:
+        ddl-auto: update
+        dialect: org.hibernate.dialect.MySQL8Dialect
+    oracle:
+      hibernate:
+        ddl-auto: update
+        dialect: org.hibernate.dialect.OracleDialect
+
